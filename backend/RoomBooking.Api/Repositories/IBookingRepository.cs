@@ -13,4 +13,6 @@ public interface IBookingRepository
     Task<bool> HasOverlapAsync(int roomId, DateTimeOffset start, DateTimeOffset end, CancellationToken ct);
 
     void Add(Booking booking);
+
+    void Remove(Booking booking);
 }

@@ -27,4 +27,19 @@ public class BookingsController(IBookingService bookingService) : ControllerBase
         var booking = await bookingService.CreateAsync(request, ct);
         return CreatedAtAction(nameof(GetById), new { id = booking.Id }, booking);
     }
+
+    /// <summary>Cancels a booking that has not ended yet.</summary>
+    /// <param name="id">Booking id.</param>
+    /// <param name="email">The email used when the booking was made (case-insensitive).</param>
+    /// <param name="ct">Cancellation token.</param>
+    [HttpDelete("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Cancel(int id, [FromQuery] string? email, CancellationToken ct)
+    {
+        await bookingService.CancelAsync(id, email, ct);
+        return NoContent();
+    }
 }

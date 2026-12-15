@@ -20,4 +20,6 @@ public class BookingRepository(AppDbContext db) : IBookingRepository
         db.Bookings.AnyAsync(b => b.RoomId == roomId && b.StartTime < end && b.EndTime > start, ct);
 
     public void Add(Booking booking) => db.Bookings.Add(booking);
+
+    public void Remove(Booking booking) => db.Bookings.Remove(booking);
 }

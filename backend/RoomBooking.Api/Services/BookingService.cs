@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.Extensions.Options;
 using RoomBooking.Api.Dtos;
 using RoomBooking.Api.Entities;
@@ -15,6 +16,7 @@ public class BookingService(
     OfficeTimeZone officeTimeZone,
     IOptions<OfficeOptions> officeOptions) : IBookingService
 {
+    private static readonly EmailAddressAttribute EmailValidator = new();
     private readonly OfficeOptions _office = officeOptions.Value;
 
     public async Task<BookingResponse> GetByIdAsync(int id, CancellationToken ct)
@@ -70,5 +72,24 @@ public class BookingService(
         await transaction.CommitAsync(ct);
 
         return BookingResponse.From(booking, room.Name);
+    }
+
+    public async Task CancelAsync(int id, string? email, CancellationToken ct)
+    {
+        var trimmedEmail = email?.Trim();
+        if (string.IsNullOrEmpty(trimmedEmail) || !EmailValidator.IsValid(trimmedEmail))
+            throw new BookingRuleException("A valid 'email' query parameter is required to cancel a booking.");
+
+        var booking = await bookings.GetByIdAsync(id, ct)
+            ?? throw new NotFoundException($"Booking {id} was not found.");
+
+        if (!string.Equals(booking.BookedByEmail, trimmedEmail, StringComparison.OrdinalIgnoreCase))
+            throw new ForbiddenException("That email doesn't match the email used to make this booking.");
+
+        if (booking.EndTime <= timeProvider.GetUtcNow())
+            throw new BookingRuleException("This booking has already ended and can no longer be cancelled.");
+
+        bookings.Remove(booking);
+        await unitOfWork.SaveChangesAsync(ct);
     }
 }
