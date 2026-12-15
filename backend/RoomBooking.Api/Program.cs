@@ -33,7 +33,8 @@ builder.Services.AddCors(options => options.AddPolicy(FrontendCorsPolicy, policy
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+    options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, $"{typeof(Program).Assembly.GetName().Name}.xml")));
 
 var app = builder.Build();
 

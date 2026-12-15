@@ -24,6 +24,20 @@ public class BookingService(
         return BookingResponse.From(booking, booking.Room.Name);
     }
 
+    public async Task<IReadOnlyList<BookingResponse>> GetForRoomOnDayAsync(
+        int roomId, DateOnly? date, CancellationToken ct)
+    {
+        if (date is null)
+            throw new BookingRuleException("The 'date' query parameter is required (format yyyy-MM-dd).");
+
+        var room = await rooms.GetByIdAsync(roomId, ct)
+            ?? throw new NotFoundException($"Room {roomId} was not found.");
+
+        var (fromUtc, toUtc) = BookingRules.OfficeDayWindow(date.Value, officeTimeZone.Info);
+        var dayBookings = await bookings.GetByRoomInRangeAsync(roomId, fromUtc, toUtc, ct);
+        return dayBookings.Select(b => BookingResponse.From(b, room.Name)).ToList();
+    }
+
     public async Task<BookingResponse> CreateAsync(CreateBookingRequest request, CancellationToken ct)
     {
         var start = request.StartTime!.Value.ToUniversalTime();
