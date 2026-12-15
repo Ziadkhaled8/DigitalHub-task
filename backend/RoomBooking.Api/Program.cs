@@ -1,10 +1,15 @@
 using Microsoft.EntityFrameworkCore;
 using RoomBooking.Api.Data;
+using RoomBooking.Api.Repositories;
+using RoomBooking.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+
+builder.Services.AddScoped<IRoomRepository, RoomRepository>();
+builder.Services.AddScoped<IRoomService, RoomService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
