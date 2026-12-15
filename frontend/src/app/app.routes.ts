@@ -12,5 +12,10 @@ export const routes: Routes = [
     title: 'Room schedule · Room Booking',
     loadComponent: () => import('./schedule/schedule-page').then((m) => m.SchedulePage),
   },
+  {
+    path: 'availability',
+    title: 'Find a free room · Room Booking',
+    loadComponent: () => import('./availability/availability-page').then((m) => m.AvailabilityPage),
+  },
   { path: '**', redirectTo: 'rooms' },
 ];

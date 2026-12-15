@@ -1,0 +1,29 @@
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.search .form-grid {
+  width: 100%;
+}
+
+.search .alert {
+  margin: 0;
+  width: 100%;
+}
+
+.room-name {
+  font-weight: 600;
+}
+
+.actions {
+  text-align: right;
+}
+
+.actions a {
+  text-decoration: none;
+  font-weight: 500;
+}

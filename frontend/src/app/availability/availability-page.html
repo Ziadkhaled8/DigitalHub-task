@@ -1,0 +1,82 @@
+<div class="page-header">
+  <h1>Find a free room</h1>
+  <p class="muted">
+    Rooms that are free for the whole slot. Working hours {{ rules.openTime }}–{{ rules.closeTime }}, up to
+    {{ rules.maxDurationHours }} hours.
+  </p>
+</div>
+
+<form class="card search" [formGroup]="form" (ngSubmit)="search()" novalidate>
+  <div class="form-grid">
+    <div class="field">
+      <label for="av-date">Date</label>
+      <input id="av-date" type="date" formControlName="date" />
+      @if (form.controls.date.invalid && form.controls.date.touched) {
+        <span class="field-error">Date is required.</span>
+      }
+    </div>
+    <div class="field">
+      <label for="av-start">Start</label>
+      <input id="av-start" type="time" formControlName="startTime" [min]="rules.openTime" [max]="rules.closeTime" />
+      @if (form.controls.startTime.invalid && form.controls.startTime.touched) {
+        <span class="field-error">Start time is required.</span>
+      }
+    </div>
+    <div class="field">
+      <label for="av-end">End</label>
+      <input id="av-end" type="time" formControlName="endTime" [min]="rules.openTime" [max]="rules.closeTime" />
+      @if (form.controls.endTime.invalid && form.controls.endTime.touched) {
+        <span class="field-error">End time is required.</span>
+      }
+    </div>
+    <div class="field">
+      <label for="av-capacity">Min. capacity</label>
+      <input id="av-capacity" type="number" min="1" formControlName="minCapacity" />
+      @if (form.controls.minCapacity.invalid && form.controls.minCapacity.touched) {
+        <span class="field-error">Enter a number of 1 or more.</span>
+      }
+    </div>
+  </div>
+
+  @if (slotError) {
+    <div class="alert alert-error" role="alert">{{ slotError }}</div>
+  }
+
+  <button type="submit" class="btn btn-primary" [disabled]="loading()">
+    {{ loading() ? 'Searching…' : 'Search' }}
+  </button>
+</form>
+
+@if (loading()) {
+  <div class="card state"><span class="spinner"></span>Searching…</div>
+} @else if (error()) {
+  <div class="alert alert-error" role="alert">{{ error() }}</div>
+} @else if (results(); as rooms) {
+  @if (rooms.length === 0) {
+    <div class="card state">No rooms are free for that slot. Try another time or a smaller capacity.</div>
+  } @else {
+    <div class="card results">
+      <h2>{{ rooms.length }} {{ rooms.length === 1 ? 'room is' : 'rooms are' }} free</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Room</th>
+            <th>Capacity</th>
+            <th>Floor</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (room of rooms; track room.id) {
+            <tr>
+              <td class="room-name">{{ room.name }}</td>
+              <td>{{ room.capacity }}</td>
+              <td>{{ room.floor }}</td>
+              <td class="actions"><a [routerLink]="['/rooms', room.id]">Book →</a></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+}
