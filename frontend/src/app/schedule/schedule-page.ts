@@ -6,11 +6,12 @@ import { Subscription } from 'rxjs';
 import { extractMessage } from '../core/error-message';
 import { Booking, Room } from '../core/models';
 import { RoomsService } from '../core/rooms.service';
-import { hasEnded, isInProgress, todayDateInputValue } from '../core/time';
+import { hasEnded, isInProgress, toDateInputValue, todayDateInputValue } from '../core/time';
+import { BookingForm } from '../booking/booking-form';
 
 @Component({
   selector: 'app-schedule-page',
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, BookingForm],
   templateUrl: './schedule-page.html',
   styleUrl: './schedule-page.css',
 })
@@ -67,6 +68,11 @@ export class SchedulePage implements OnInit {
       return;
     }
     this.date.set(value);
+    this.loadBookings();
+  }
+
+  protected onBooked(booking: Booking): void {
+    this.date.set(toDateInputValue(new Date(booking.startTime)));
     this.loadBookings();
   }
 

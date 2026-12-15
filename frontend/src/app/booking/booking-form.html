@@ -1,0 +1,89 @@
+<h2>Book this room</h2>
+<p class="muted small">
+  Working hours {{ rules.openTime }}–{{ rules.closeTime }}, up to {{ rules.maxDurationHours }} hours per booking.
+</p>
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="field">
+    <label for="title">Title</label>
+    <input id="title" formControlName="title" maxlength="200" placeholder="Sprint planning" />
+    @if (showError('title')) {
+      <span class="field-error">
+        @if (form.controls.title.hasError('required')) { Title is required. } @else { Title is too long. }
+      </span>
+    }
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="bookedBy">Booked by</label>
+      <input id="bookedBy" formControlName="bookedBy" maxlength="100" placeholder="Your name" />
+      @if (showError('bookedBy')) {
+        <span class="field-error">
+          @if (form.controls.bookedBy.hasError('required')) { Name is required. } @else { Name is too long. }
+        </span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="bookedByEmail">Email</label>
+      <input id="bookedByEmail" type="email" formControlName="bookedByEmail" maxlength="200" placeholder="you@company.com" />
+      @if (showError('bookedByEmail')) {
+        <span class="field-error">
+          @if (form.controls.bookedByEmail.hasError('required')) {
+            Email is required.
+          } @else {
+            Enter a valid email address.
+          }
+        </span>
+      } @else {
+        <span class="hint">You'll need it to cancel.</span>
+      }
+    </div>
+  </div>
+
+  <div class="row row-3">
+    <div class="field">
+      <label for="date">Date</label>
+      <input id="date" type="date" formControlName="date" />
+      @if (showError('date')) {
+        <span class="field-error">Date is required.</span>
+      }
+    </div>
+    <div class="field">
+      <label for="startTime">Start</label>
+      <input id="startTime" type="time" formControlName="startTime" [min]="rules.openTime" [max]="rules.closeTime" />
+      @if (showError('startTime')) {
+        <span class="field-error">Start time is required.</span>
+      }
+    </div>
+    <div class="field">
+      <label for="endTime">End</label>
+      <input id="endTime" type="time" formControlName="endTime" [min]="rules.openTime" [max]="rules.closeTime" />
+      @if (showError('endTime')) {
+        <span class="field-error">End time is required.</span>
+      }
+    </div>
+  </div>
+
+  @if (slotError) {
+    <div class="alert alert-error" role="alert">{{ slotError }}</div>
+  }
+  @if (serverError()) {
+    <div class="alert alert-error" role="alert">{{ serverError() }}</div>
+  }
+  @if (lastBooking(); as booking) {
+    <div class="alert alert-success" role="status">
+      Booked “{{ booking.title }}” on {{ booking.startTime | date: 'EEE d MMM' }},
+      {{ booking.startTime | date: 'HH:mm' }}–{{ booking.endTime | date: 'HH:mm' }}.
+    </div>
+  }
+
+  <button type="submit" class="btn btn-primary submit" [disabled]="submitting()">
+    @if (submitting()) {
+      Booking…
+    } @else {
+      Book room
+    }
+  </button>
+</form>

@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.row-3 {
+  grid-template-columns: 1.4fr 1fr 1fr;
+}
+
+@media (max-width: 480px) {
+  .row,
+  .row-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.small {
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.alert {
+  margin: 0;
+}
+
+.submit {
+  align-self: flex-start;
+}

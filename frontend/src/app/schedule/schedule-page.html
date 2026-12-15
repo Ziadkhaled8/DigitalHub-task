@@ -60,5 +60,14 @@
         </ul>
       }
     </section>
+
+    <section class="card">
+      <app-booking-form
+        [roomId]="room.id"
+        [date]="date()"
+        (booked)="onBooked($event)"
+        (conflict)="loadBookings()"
+      />
+    </section>
   </div>
 }
