@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, inject, input, output, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { BookingsService } from '../core/bookings.service';
 import { extractMessage } from '../core/error-message';
 import { Booking } from '../core/models';
@@ -24,10 +24,13 @@ export class CancelBookingPanel {
   protected readonly open = signal(false);
   protected readonly submitting = signal(false);
   protected readonly error = signal<string | null>(null);
-  protected readonly email = new FormControl('', {
-    nonNullable: true,
-    validators: [Validators.required, Validators.email],
+  protected readonly form = new FormGroup({
+    email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
   });
+
+  private get email(): FormControl<string> {
+    return this.form.controls.email;
+  }
 
   protected show(): void {
     this.open.set(true);

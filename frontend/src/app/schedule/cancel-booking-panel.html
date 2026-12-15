@@ -1,13 +1,13 @@
 @if (!open()) {
   <button type="button" class="btn btn-sm" (click)="show()">Cancel</button>
 } @else {
-  <form class="panel" (ngSubmit)="confirm()" novalidate>
+  <form class="panel" [formGroup]="form" (ngSubmit)="confirm()" novalidate>
     <label [for]="'cancel-email-' + booking().id">Enter the booker's email to confirm</label>
     <div class="panel-row">
       <input
         [id]="'cancel-email-' + booking().id"
         type="email"
-        [formControl]="email"
+        formControlName="email"
         placeholder="{{ booking().bookedByEmailMasked }}"
         autocomplete="email"
       />

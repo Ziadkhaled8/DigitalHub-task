@@ -148,7 +148,13 @@ a {
   font-weight: 500;
 }
 
+.field {
+  min-width: 0;
+}
+
 .field input {
+  width: 100%;
+  min-width: 0;
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
