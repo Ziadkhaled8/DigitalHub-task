@@ -7,5 +7,10 @@ export const routes: Routes = [
     title: 'Rooms · Room Booking',
     loadComponent: () => import('./rooms/rooms-page').then((m) => m.RoomsPage),
   },
+  {
+    path: 'rooms/:id',
+    title: 'Room schedule · Room Booking',
+    loadComponent: () => import('./schedule/schedule-page').then((m) => m.SchedulePage),
+  },
   { path: '**', redirectTo: 'rooms' },
 ];

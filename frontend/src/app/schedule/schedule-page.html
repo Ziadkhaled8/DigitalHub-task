@@ -1,0 +1,64 @@
+<a routerLink="/rooms" class="back-link">← All rooms</a>
+
+@if (roomLoading()) {
+  <div class="card state"><span class="spinner"></span>Loading room…</div>
+} @else if (roomError()) {
+  <div class="alert alert-error" role="alert">
+    {{ roomError() }}
+    <button type="button" class="btn btn-sm retry" (click)="loadRoom()">Retry</button>
+  </div>
+} @else if (room(); as room) {
+  <div class="page-header">
+    <h1>{{ room.name }}</h1>
+    <p class="muted">Capacity {{ room.capacity }} · Floor {{ room.floor }}</p>
+  </div>
+
+  <div class="layout">
+    <section class="card schedule">
+      <div class="schedule-header">
+        <h2>Schedule</h2>
+        <div class="field date-field">
+          <label for="schedule-date">Date</label>
+          <input
+            id="schedule-date"
+            type="date"
+            [value]="date()"
+            (change)="onDateChange($any($event.target).value)"
+          />
+        </div>
+      </div>
+
+      @if (bookingsLoading()) {
+        <div class="state"><span class="spinner"></span>Loading bookings…</div>
+      } @else if (bookingsError()) {
+        <div class="alert alert-error" role="alert">
+          {{ bookingsError() }}
+          <button type="button" class="btn btn-sm retry" (click)="loadBookings()">Retry</button>
+        </div>
+      } @else if (bookings().length === 0) {
+        <div class="state">No bookings for this day.</div>
+      } @else {
+        <ul class="booking-list">
+          @for (booking of bookings(); track booking.id) {
+            <li class="booking" [class.ended]="hasEnded(booking)">
+              <div class="booking-time">
+                {{ booking.startTime | date: 'HH:mm' }} – {{ booking.endTime | date: 'HH:mm' }}
+              </div>
+              <div class="booking-main">
+                <div class="booking-title">
+                  {{ booking.title }}
+                  @if (isInProgress(booking)) {
+                    <span class="badge badge-live">In progress</span>
+                  } @else if (hasEnded(booking)) {
+                    <span class="badge">Ended</span>
+                  }
+                </div>
+                <div class="muted small">{{ booking.bookedBy }} · {{ booking.bookedByEmailMasked }}</div>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+}
