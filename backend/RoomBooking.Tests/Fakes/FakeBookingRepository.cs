@@ -4,11 +4,18 @@ using RoomBooking.Api.Repositories;
 namespace RoomBooking.Tests.Fakes;
 
 /// <summary>In-memory repository. Pending adds and removes are applied by <see cref="FakeUnitOfWork"/>.</summary>
-public class FakeBookingRepository(FakeRoomRepository rooms) : IBookingRepository
+public class FakeBookingRepository : IBookingRepository
 {
+    private readonly FakeRoomRepository _rooms;
     private int _nextId = 1;
     private readonly List<Booking> _pendingAdds = [];
     private readonly List<Booking> _pendingRemoves = [];
+
+    public FakeBookingRepository(FakeRoomRepository rooms)
+    {
+        _rooms = rooms;
+        _rooms.Bookings = Bookings;
+    }
 
     public List<Booking> Bookings { get; } = [];
 
@@ -18,7 +25,7 @@ public class FakeBookingRepository(FakeRoomRepository rooms) : IBookingRepositor
         {
             Id = _nextId++,
             RoomId = roomId,
-            Room = rooms.Rooms.Single(r => r.Id == roomId),
+            Room = _rooms.Rooms.Single(r => r.Id == roomId),
             Title = "Existing",
             BookedBy = "Owner",
             BookedByEmail = email,

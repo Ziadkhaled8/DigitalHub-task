@@ -15,6 +15,19 @@ public class RoomsController(IRoomService roomService, IBookingService bookingSe
     public async Task<IReadOnlyList<RoomResponse>> GetAll(CancellationToken ct) =>
         await roomService.GetAllAsync(ct);
 
+    /// <summary>Rooms that are free for the whole slot and have at least the requested capacity.</summary>
+    /// <param name="start">Slot start, ISO 8601 instant.</param>
+    /// <param name="end">Slot end, ISO 8601 instant.</param>
+    /// <param name="minCapacity">Minimum number of seats (default 1).</param>
+    /// <param name="ct">Cancellation token.</param>
+    [HttpGet("available")]
+    [ProducesResponseType<IReadOnlyList<RoomResponse>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    public async Task<IReadOnlyList<RoomResponse>> GetAvailable(
+        [FromQuery] DateTimeOffset? start, [FromQuery] DateTimeOffset? end,
+        [FromQuery] int minCapacity = 1, CancellationToken ct = default) =>
+        await roomService.GetAvailableAsync(start, end, minCapacity, ct);
+
     /// <summary>Bookings for a room on a given day (office time zone), ordered by start time.</summary>
     /// <param name="id">Room id.</param>
     /// <param name="date">Day in yyyy-MM-dd format. Required.</param>

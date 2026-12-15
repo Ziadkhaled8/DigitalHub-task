@@ -11,4 +11,12 @@ public class RoomRepository(AppDbContext db) : IRoomRepository
 
     public Task<Room?> GetByIdAsync(int id, CancellationToken ct) =>
         db.Rooms.AsNoTracking().FirstOrDefaultAsync(r => r.Id == id, ct);
+
+    public Task<List<Room>> GetAvailableAsync(
+        DateTimeOffset start, DateTimeOffset end, int minCapacity, CancellationToken ct) =>
+        db.Rooms.AsNoTracking()
+            .Where(r => r.Capacity >= minCapacity)
+            .Where(r => !r.Bookings.Any(b => b.StartTime < end && b.EndTime > start))
+            .OrderBy(r => r.Capacity).ThenBy(r => r.Id)
+            .ToListAsync(ct);
 }
