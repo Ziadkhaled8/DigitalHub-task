@@ -54,6 +54,9 @@
                   }
                 </div>
                 <div class="muted small">{{ booking.bookedBy }} · {{ booking.bookedByEmailMasked }}</div>
+                @if (!hasEnded(booking)) {
+                  <app-cancel-booking-panel [booking]="booking" (changed)="loadBookings()" />
+                }
               </div>
             </li>
           }

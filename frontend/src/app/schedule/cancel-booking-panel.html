@@ -1,0 +1,23 @@
+@if (!open()) {
+  <button type="button" class="btn btn-sm" (click)="show()">Cancel</button>
+} @else {
+  <form class="panel" (ngSubmit)="confirm()" novalidate>
+    <label [for]="'cancel-email-' + booking().id">Enter the booker's email to confirm</label>
+    <div class="panel-row">
+      <input
+        [id]="'cancel-email-' + booking().id"
+        type="email"
+        [formControl]="email"
+        placeholder="{{ booking().bookedByEmailMasked }}"
+        autocomplete="email"
+      />
+      <button type="submit" class="btn btn-sm btn-danger" [disabled]="submitting()">
+        {{ submitting() ? 'Cancelling…' : 'Confirm' }}
+      </button>
+      <button type="button" class="btn btn-sm" (click)="back()" [disabled]="submitting()">Back</button>
+    </div>
+    @if (error()) {
+      <div class="field-error" role="alert">{{ error() }}</div>
+    }
+  </form>
+}

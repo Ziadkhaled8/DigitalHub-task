@@ -8,10 +8,11 @@ import { Booking, Room } from '../core/models';
 import { RoomsService } from '../core/rooms.service';
 import { hasEnded, isInProgress, toDateInputValue, todayDateInputValue } from '../core/time';
 import { BookingForm } from '../booking/booking-form';
+import { CancelBookingPanel } from './cancel-booking-panel';
 
 @Component({
   selector: 'app-schedule-page',
-  imports: [RouterLink, DatePipe, BookingForm],
+  imports: [RouterLink, DatePipe, BookingForm, CancelBookingPanel],
   templateUrl: './schedule-page.html',
   styleUrl: './schedule-page.css',
 })
