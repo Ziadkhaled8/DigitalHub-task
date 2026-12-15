@@ -22,6 +22,15 @@ frontend/
     availability/        free-rooms search
 ```
 
+## Screenshots
+
+| Rooms | Booking rejected with 409 | Cancel with wrong email (403) | Free-rooms search |
+|---|---|---|---|
+| ![Rooms page](docs/screenshots/01-rooms-page.png) | ![Conflict](docs/screenshots/05-conflict-409.png) | ![Cancel 403](docs/screenshots/07-cancel-wrong-email-403.png) | ![Availability](docs/screenshots/09-availability.png) |
+
+More in [`docs/screenshots/`](docs/screenshots/), including Swagger and a full
+[walkthrough video](docs/screenshots/room-booking-walkthrough.webm).
+
 ## Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (built with 10.0.405)
