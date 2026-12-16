@@ -107,10 +107,10 @@ Example request body for `POST /api/bookings`:
 {
   "roomId": 1,
   "title": "Sprint planning",
-  "bookedBy": "Zeyad",
-  "bookedByEmail": "zeyad@example.com",
-  "startTime": "2026-12-16T09:00:00+02:00",
-  "endTime": "2026-12-16T10:00:00+02:00"
+  "bookedBy": "Ali",
+  "bookedByEmail": "ali@example.com",
+  "startTime": "2026-12-20T09:00:00+02:00",
+  "endTime": "2026-12-20T10:00:00+02:00"
 }
 ```
 
@@ -169,7 +169,7 @@ commits, then sees the new row and returns 409.
 **How it was verified:** the integration test `PostBooking_ConcurrentIdenticalRequests_ExactlyOneSucceeds` fires
 ten identical POSTs at the same time against a real SQLite file and asserts exactly one 201 and nine 409s. As a
 control, switching the transaction to a deferred `BEGIN` makes the test fail: two of the requests deadlock on the
-lock upgrade and fail with a server error after the 30-second busy timeout. The plan's fallback (a process-wide
+lock upgrade and fail with a server error after the 30-second busy timeout. The fallback I had considered (a process-wide
 semaphore) was therefore not needed.
 
 **Limits:** this relies on SQLite's single-writer lock, which serialises all bookings, not just bookings for the
