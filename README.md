@@ -63,6 +63,19 @@ Open **http://localhost:4200**. The frontend calls the API at `http://localhost:
 (`frontend/src/environments/environment*.ts`); the API allows CORS from `http://localhost:4200`
 (`Cors:AllowedOrigins` in `appsettings.json`).
 
+## Run with Docker
+
+With [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine + Compose):
+
+```bash
+docker compose up --build
+```
+
+- Frontend: **http://localhost:4200** (served by Nginx, which proxies `/api/` to the API container)
+- API / Swagger UI: **http://localhost:5080/swagger**
+
+The SQLite database persists in the `roombooking-data` Docker volume. Run `docker compose down -v` to remove the volume and start with a fresh seeded database.
+
 ## Run the tests
 
 ```bash
@@ -170,11 +183,10 @@ PostgreSQL, or serializable isolation with retry on SQL Server, so correctness d
 - Database-level overlap constraint (see Concurrency) and optimistic concurrency for edits.
 - Editing a booking, recurring bookings, and a week view of the schedule.
 - Pagination and date-range queries for larger datasets; room management screens.
-- End-to-end tests (Playwright) in CI, and a `docker-compose.yml` running the API and frontend together.
+- End-to-end tests (Playwright) in CI.
 - Show and enter times explicitly in the office time zone regardless of the browser's zone.
 
 ## Missing or incomplete
 
-- No docker-compose file (optional extra, not done).
 - No authentication; the email check on cancel is not a security boundary.
 - Frontend tests cover the validator and error helper only, not components.
