@@ -42,14 +42,15 @@
     </div>
   </div>
 
-  <div class="row row-3">
-    <div class="field">
-      <label for="date">Date</label>
-      <input id="date" type="date" formControlName="date" />
-      @if (showError('date')) {
-        <span class="field-error">Date is required.</span>
-      }
-    </div>
+  <div class="field">
+    <label for="date">Date</label>
+    <input id="date" type="date" formControlName="date" />
+    @if (showError('date')) {
+      <span class="field-error">Date is required.</span>
+    }
+  </div>
+
+  <div class="row">
     <div class="field">
       <label for="startTime">Start</label>
       <input id="startTime" type="time" formControlName="startTime" [min]="rules.openTime" [max]="rules.closeTime" />

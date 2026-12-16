@@ -15,13 +15,8 @@ form {
   gap: 12px;
 }
 
-.row-3 {
-  grid-template-columns: 1.4fr 1fr 1fr;
-}
-
 @media (max-width: 480px) {
-  .row,
-  .row-3 {
+  .row {
     grid-template-columns: 1fr;
   }
 }
